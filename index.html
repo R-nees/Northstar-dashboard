@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101311">
+    <title>Northstar — Money dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Northstar home">
+          <span class="brand-mark">N</span>
+          <span>northstar<span class="brand-period">.</span></span>
+        </a>
+        <div class="side-label">YOUR MONEY</div>
+        <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-item" href="#buckets"><span class="nav-icon">▤</span> Buckets</a>
+        <a class="nav-item" href="#activity"><span class="nav-icon">↗</span> Activity</a>
+        <div class="sidebar-bottom">
+          <div class="privacy-card">
+            <span class="privacy-dot"></span>
+            <div><strong>Private by design</strong><small>Your data stays in this browser.</small></div>
+          </div>
+          <button class="nav-item utility-button" id="backup-button" type="button"><span class="nav-icon">⇩</span> Export backup</button>
+          <button class="nav-item utility-button" id="restore-button" type="button"><span class="nav-icon">⇧</span> Restore backup</button>
+          <input id="restore-file" type="file" accept="application/json,.json" hidden>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">YOUR FINANCIAL SNAPSHOT</p>
+            <h1>Good things take <span>momentum.</span></h1>
+          </div>
+          <div class="top-actions">
+            <div class="currency-switch" role="group" aria-label="Display currency">
+              <button type="button" class="currency-option selected" data-currency="KES" aria-pressed="true">KES</button>
+              <button type="button" class="currency-option" data-currency="USD" aria-pressed="false">USD</button>
+            </div>
+            <button type="button" class="icon-button" id="settings-button" aria-label="Currency settings" title="Currency settings">⚙</button>
+            <button class="primary-button" id="add-entry-button" type="button"><span>＋</span> Add entry</button>
+          </div>
+        </header>
+
+        <section class="goal-card" aria-labelledby="goal-title">
+          <div class="goal-copy">
+            <div class="section-kicker"><span class="kicker-dot"></span> THE BIG PICTURE <span class="period-pill">12-MONTH ROLLING</span></div>
+            <h2 id="goal-title">Your $50,000 year</h2>
+            <p class="muted">Income logged in the last 12 months, against your annual goal.</p>
+            <div class="goal-total-row">
+              <strong class="goal-total" id="annual-income">KES 0</strong>
+              <span class="goal-target">of <span id="goal-target">KES 6,450,000</span></span>
+            </div>
+            <div class="progress-track goal-track" role="progressbar" aria-label="Annual income goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-fill" id="goal-progress"></div>
+            </div>
+            <div class="goal-foot"><span id="goal-percent">0% of goal</span><span id="goal-remaining">KES 6,450,000 to go</span></div>
+          </div>
+          <div class="goal-visual" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="sun"><span>✦</span></div>
+            <div class="visual-caption">ONE STEP<br>AT A TIME</div>
+          </div>
+        </section>
+
+        <section class="metric-grid" aria-label="Income and investment metrics">
+          <article class="metric-card">
+            <div class="metric-heading"><span class="metric-icon income-icon">↗</span><span>Monthly income</span><span class="help-dot" title="Income entries dated in the current calendar month">i</span></div>
+            <div class="metric-value" id="monthly-income">KES 0</div>
+            <div class="metric-note"><span class="note-dot green"></span><span id="income-entry-count">No income logged this month</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-heading"><span class="metric-icon passive-icon">✳</span><span>Passive income / month</span><span class="help-dot" title="Passive income entries dated in the current calendar month">i</span></div>
+            <div class="metric-value" id="passive-income">KES 0</div>
+            <div class="metric-note"><span class="note-dot violet"></span><span id="passive-coverage">Log passive income to track it</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-heading"><span class="metric-icon invested-icon">◈</span><span>Invested capital</span><span class="help-dot" title="Current Investments &amp; Wealth bucket balance">i</span></div>
+            <div class="metric-value" id="invested-capital">KES 0</div>
+            <div class="metric-note"><span class="note-dot amber"></span><span>Investments &amp; Wealth bucket</span></div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel buckets-panel" id="buckets">
+            <div class="panel-heading">
+              <div><p class="eyebrow">GIVE EVERY SHILLING A JOB</p><h2>Your buckets</h2></div>
+              <button class="text-button" type="button" id="bucket-entry-button">＋ Add bucket move</button>
+            </div>
+            <div class="bucket-list" id="bucket-list"></div>
+          </article>
+          <article class="panel trend-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">STEADY WINS ADD UP</p><h2>Income trend</h2></div>
+              <span class="chart-period">LAST 6 MONTHS</span>
+            </div>
+            <div class="chart" id="income-chart" aria-label="Income over the last six months"></div>
+            <div class="chart-legend"><span class="legend-dot"></span> Income received</div>
+          </article>
+        </section>
+
+        <section class="panel activity-panel" id="activity">
+          <div class="panel-heading">
+            <div><p class="eyebrow">THE LITTLE WINS</p><h2>Recent activity</h2></div>
+            <button class="text-button" type="button" id="activity-add-button">＋ Add entry</button>
+          </div>
+          <div class="activity-table-wrap">
+            <table>
+              <thead><tr><th>ENTRY</th><th>TYPE</th><th>BUCKET</th><th>DATE</th><th class="amount-column">AMOUNT</th><th><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody id="activity-rows"></tbody>
+            </table>
+            <div class="empty-state" id="activity-empty">
+              <div class="empty-icon">↗</div><strong>Your story starts here</strong>
+              <span>Add income, a bucket move, spending, or passive income to see it here.</span>
+              <button class="text-button" type="button" id="empty-add-button">Add your first entry →</button>
+            </div>
+          </div>
+        </section>
+        <footer class="footer-note"><span>✦</span> Small, consistent steps build remarkable things.</footer>
+      </main>
+    </div>
+
+    <dialog id="entry-dialog" class="app-dialog">
+      <form id="entry-form">
+        <div class="dialog-heading"><div><p class="eyebrow">KEEP YOUR MOMENTUM</p><h2>Add an entry</h2></div><button class="close-button" type="button" data-close="entry-dialog" aria-label="Close">×</button></div>
+        <label>Entry type
+          <select id="entry-type" name="type">
+            <option value="income">Income received</option>
+            <option value="passive">Passive income received</option>
+            <option value="deposit">Move money into a bucket</option>
+            <option value="spending">Spend from a bucket</option>
+          </select>
+        </label>
+        <label>Description<input name="description" maxlength="80" placeholder="e.g. June salary" required></label>
+        <div class="form-row">
+          <label>Amount (KES)<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></label>
+          <label>Date<input name="date" type="date" required></label>
+        </div>
+        <label id="entry-bucket-wrap">Bucket
+          <select name="bucket" id="entry-bucket"></select>
+        </label>
+        <p class="form-hint" id="entry-hint">The amount is stored in KES. Display currency can be changed anytime.</p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" data-close="entry-dialog">Cancel</button><button class="primary-button" type="submit">Save entry</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="settings-dialog" class="app-dialog">
+      <form id="settings-form">
+        <div class="dialog-heading"><div><p class="eyebrow">PERSONALIZE YOUR VIEW</p><h2>Currency settings</h2></div><button class="close-button" type="button" data-close="settings-dialog" aria-label="Close">×</button></div>
+        <label>Exchange rate
+          <div class="rate-input"><span>1 USD =</span><input name="exchangeRate" id="exchange-rate" type="number" min="0.01" step="0.01" required><span>KES</span></div>
+        </label>
+        <p class="form-hint">This rate is an estimate for display only. Set it to a rate you trust; the app does not fetch live rates.</p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" data-close="settings-dialog">Cancel</button><button class="primary-button" type="submit">Save settings</button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
